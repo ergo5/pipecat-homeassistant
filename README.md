@@ -1,17 +1,17 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/kyvaith/pipecat-homeassistant/main/addons/pipecat_assist/logo.png" alt="Pipecat Assist" width="420">
+  <img src="https://raw.githubusercontent.com/ergo5/pipecat-homeassistant/main/addons/pipecat_assist/logo.png" alt="Pipecat Assist" width="420">
 </p>
 
 # Pipecat Home Assistant
 
 <p align="center">
-  <a href="https://github.com/kyvaith/pipecat-homeassistant/actions/workflows/ci.yml">
-    <img alt="CI" src="https://github.com/kyvaith/pipecat-homeassistant/actions/workflows/ci.yml/badge.svg?branch=main">
+  <a href="https://github.com/ergo5/pipecat-homeassistant/actions/workflows/ci.yml">
+    <img alt="CI" src="https://github.com/ergo5/pipecat-homeassistant/actions/workflows/ci.yml/badge.svg?branch=main">
   </a>
-  <a href="https://github.com/kyvaith/pipecat-homeassistant/actions/workflows/publish.yml">
-    <img alt="Publish add-on image" src="https://github.com/kyvaith/pipecat-homeassistant/actions/workflows/publish.yml/badge.svg">
+  <a href="https://github.com/ergo5/pipecat-homeassistant/actions/workflows/publish.yml">
+    <img alt="Publish add-on image" src="https://github.com/ergo5/pipecat-homeassistant/actions/workflows/publish.yml/badge.svg">
   </a>
-  <a href="https://github.com/kyvaith/pipecat-homeassistant/releases">
+  <a href="https://github.com/ergo5/pipecat-homeassistant/releases">
     <img alt="Latest release" src="https://img.shields.io/github/v/release/kyvaith/pipecat-homeassistant?label=release">
   </a>
   <a href="LICENSE">
@@ -111,7 +111,7 @@ full experience; HACS and Marketplace install only the integration.
 
 1. **Open the companion integration in HACS or Marketplace.**
 
-   [![Open the Pipecat Assist integration](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=kyvaith&repository=pipecat-homeassistant&category=integration)
+   [![Open the Pipecat Assist integration](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=ergo5&repository=pipecat-homeassistant&category=integration)
 
    You can also search for **Pipecat Assist** in **Settings > Marketplace**
    (Home Assistant 2026.11 or newer) or **HACS**. If it is not in the catalog
@@ -158,7 +158,7 @@ in Home Assistant. Confirm, then install and start **Pipecat Assist** from the
 **Pipecat Home Assistant** section of the app store. For older x86-64 CPUs that
 lack x86-64-v2 support, select **Pipecat Assist Legacy amd64** instead.
 
-[![Add the Pipecat Assist app repository](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fkyvaith%2Fpipecat-homeassistant)
+[![Add the Pipecat Assist app repository](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fergo5%2Fpipecat-homeassistant)
 
 ## Screenshots
 
@@ -384,6 +384,10 @@ as a Home Assistant image-generation backend in this release, but it is a good
 candidate for future AI Tasks that analyze image attachments.
 
 ## Development
+
+### Fork-specific Gemini Live recovery
+
+The forked 0.2.8 build carries a targeted patch for the pinned Pipecat 1.14.0 dependency. If Gemini Live rejects an expired session-resumption handle during the connection handshake, the service clears that handle, starts a fresh session with the existing context, and retries with a bounded backoff. The Docker build applies the patch with zero fuzz and verifies the patched helper imports; Docker CI runs handler-level regression tests. Revalidate or replace the patch whenever the Pipecat dependency is upgraded.
 
 The add-on source is in `addons/pipecat_assist`. Version 0.2 uses Pipecat 1.14.0
 and Python 3.12 or 3.13. The container includes Python 3.12; no Home Assistant
