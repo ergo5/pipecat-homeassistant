@@ -2,13 +2,13 @@
   "domain": "pipecat_assist",
   "name": "Pipecat Assist",
   "categories": ["ai_voice.voice_assistants"],
-  "codeowners": ["@kyvaith"],
+  "codeowners": ["@ergo5"],
   "config_flow": true,
   "dependencies": ["ai_task", "conversation", "frontend", "http", "lovelace", "stt", "tts"],
-  "documentation": "https://github.com/kyvaith/pipecat-homeassistant",
+  "documentation": "https://github.com/ergo5/pipecat-homeassistant",
   "integration_type": "service",
   "iot_class": "local_push",
-  "issue_tracker": "https://github.com/kyvaith/pipecat-homeassistant/issues",
+  "issue_tracker": "https://github.com/ergo5/pipecat-homeassistant/issues",
   "requirements": [],
-  "version": "0.2.7"
+  "version": "0.2.8"
 }
