@@ -385,6 +385,10 @@ candidate for future AI Tasks that analyze image attachments.
 
 ## Development
 
+### Fork-specific Gemini Live recovery
+
+The forked 0.2.8 build carries a targeted patch for the pinned Pipecat 1.14.0 dependency. If Gemini Live rejects an expired session-resumption handle during the connection handshake, the service clears that handle, starts a fresh session with the existing context, and retries with a bounded backoff. The Docker build applies the patch with zero fuzz and verifies the patched helper imports; Docker CI runs handler-level regression tests. Revalidate or replace the patch whenever the Pipecat dependency is upgraded.
+
 The add-on source is in `addons/pipecat_assist`. Version 0.2 uses Pipecat 1.14.0
 and Python 3.12 or 3.13. The container includes Python 3.12; no Home Assistant
 Core Python upgrade is needed. Cloud credentials are never part of an image.
