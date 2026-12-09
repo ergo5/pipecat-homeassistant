@@ -22,7 +22,7 @@ diff --git a/src/pipecat/services/google/gemini_live/llm.py b/src/pipecat/servic
 +            if value
 +        ).lower()
 +        code = getattr(current, "code", None)
-+        if "session expired" in message and (
++        if ("session expired" in message or "session not found or expired" in message) and (
 +            "bidigeneratecontent" in message or code == 1008
 +        ):
 +            return True

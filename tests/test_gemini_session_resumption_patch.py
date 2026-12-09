@@ -34,7 +34,7 @@ class GeminiConnectionHandlerPatchTests(unittest.IsolatedAsyncioTestCase):
         return service
 
     async def test_expired_handshake_clears_handle_and_schedules_fresh_task(self):
-        error = RuntimeError("1008 BidiGenerateContent session expired")
+        error = APIError(1008, "BidiGenerateContent session not found or expired")
 
         class FailingConnect:
             async def __aenter__(self):
@@ -122,6 +122,16 @@ class GeminiConnectionHandlerPatchTests(unittest.IsolatedAsyncioTestCase):
         self.assertTrue(
             gemini_llm._is_expired_session_resumption_error(error)
         )
+
+    def test_other_policy_closures_do_not_expire_the_handle(self):
+        for message in (
+            "Requested entity was not found.",
+            "Session closed due to client inactivity.",
+        ):
+            with self.subTest(message=message):
+                self.assertFalse(
+                    gemini_llm._is_expired_session_resumption_error(APIError(1008, message))
+                )
 
     def test_non_resumable_server_update_clears_actual_service_handle(self):
         service = self.make_service(handle="old-handle")
