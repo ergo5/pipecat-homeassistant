@@ -298,6 +298,23 @@ def _tool_prefix(value: str) -> str:
     return prefix or "mcp"
 
 
+def _is_stale_session_error(err: Exception) -> bool:
+    """Return True when an MCP transport/session expired and can be reopened."""
+
+    msg = str(err).lower()
+    return any(
+        needle in msg
+        for needle in (
+            "session terminated",
+            "session not found",
+            "invalid session",
+            "unknown session",
+            "mcp-session-id",
+            "404 not found",
+        )
+    )
+
+
 class HomeAssistantMCPBridge:
     """Small wrapper around Pipecat's MCPClient."""
 
@@ -429,11 +446,23 @@ class HomeAssistantMCPBridge:
             llm.register_function(tool.name, handler)
 
     async def call_tool(self, name: str, arguments: dict[str, Any]) -> str:
-        """Call one MCP tool and return text content."""
+        """Call one MCP tool, reopening the session once if it expired while idle."""
 
         if not self.client:
             raise RuntimeError("MCP bridge is not started")
-        return await self.client.call_tool(name, arguments)
+        try:
+            return await self.client.call_tool(name, arguments)
+        except Exception as err:
+            if not _is_stale_session_error(err):
+                raise
+            logger.warning(
+                "MCP session stale for {} on tool '{}'; reconnecting and retrying once",
+                self.name,
+                name,
+            )
+            await self.close()
+            await self.start()
+            return await self.client.call_tool(name, arguments)
 
     async def prompt_context(self) -> str:
         if not self.client:
